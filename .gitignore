@@ -1,0 +1,25 @@
+# Unreal Engine build products and local caches
+Binaries/
+DerivedDataCache/
+Intermediate/
+Saved/
+
+Fab/
+SourceAssets/
+__ExternalActors__/
+__ExternalObjects__/
+
+# IDE-generated files and per-user settings
+.vs/
+.idea/
+*.sln
+*.slnx
+*.suo
+*.VC.db
+*.VC.opendb
+*.DotSettings.user
+*.user
+
+# Local Windows metadata
+Thumbs.db
+Desktop.ini
