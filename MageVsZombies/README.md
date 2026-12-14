@@ -6,7 +6,7 @@ Unreal Engine 5.8. Мини-игра «Маг против зомби» на ш�
 
 ## Сделано
 
-- **Герой.** C++ `AMageVsZombiesCharacter` (наследник `ACharacter`). Блюпринт `BP_ThirdPersonCharacter` наследует его, меш `Hero`, AnimBP `ABP_Hero`. Передвижение через blend space `BS_Hero_Move`: **только бег** вперёд / назад / влево / вправо (`HeroHero_Running`, `RunBack`, `RunLeft`, `RunRight`) плюс idle. Прыжок: `HeroHero_Jump`. Скорость мага `MaxWalkSpeed = 500`. Смерть: `HeroHero_Death`, ввод отключается, на экране `R - again`, клавиша `R` перезапускает уровень.
+- **Герой.** C++ `AMageVsZombiesCharacter` (наследник `ACharacter`). Блюпринт `BP_ThirdPersonCharacter` наследует его, меш `Hero`, AnimBP `ABP_Hero`. Передвижение через blend space `BS_Hero_Move`: **только бег** вперёд / назад / влево / вправо (`HeroHero_Running`, `RunBack`, `RunLeft`, `RunRight`) плюс idle. Прыжок: `HeroHero_Jump`. Скорость мага `MaxWalkSpeed = 500`. Смерть: `HeroHero_Death`, ввод отключается, на экране `R - again`. Победа: когда убиты все зомби на уровне (`Zombies: n/n`), таймер останавливается, текст `Win! R - again`. Клавиша `R` в обоих случаях перезапускает уровень.
 - **Enhanced Input.** В `IMC_Default`: `IA_Fireball` → **Q**, `IA_Frost` → **E**. Мышь крутит камеру (`IA_Look` / `IA_MouseLook`), на заклинания не назначена. Поля `FireballAction` и `FrostAction` стоят в Class Defaults `BP_ThirdPersonCharacter`.
 - **Фаербол.** Анимация `HeroHero_SpellCast`, выпуск по AnimNotify `Release Mage Spell`. C++ `AMageSpellEffect`: летящая сфера-коллизия; прямой удар убивает сразу; splash несмертельный и падает с дистанцией (`1 − dist2D / BlastRadius`). Визуал: Niagara `NFire_01` в полёте, `NFire_Exp_01` при ударе. Звуки: `Content/Spells/fire_cast_01`, `fire_impact_01`.
 - **Лёд.** Анимация `HeroHero_SpellBurst`, тот же Notify. Область вокруг мага: HP не снимает, только `Freeze` и сброс бега; после оттаивания зомби идёт шагом. Визуал: `WinterLight/Effects/NS_WinterFrostNova`. Звук: `ice_cast_01`.
@@ -26,7 +26,7 @@ Unreal Engine 5.8. Мини-игра «Маг против зомби» на ш�
 | Space | прыжок |
 | Q | фаербол |
 | E | лёд вокруг мага |
-| R | после смерти — начать уровень заново |
+| R | после смерти или победы — начать уровень заново |
 
 ## Где искать логику
 
@@ -86,7 +86,7 @@ Unreal Engine 5.8. Мини-игра «Маг против зомби» на ш�
 
 1. Открыть `MageVsZombies.uproject` в UE 5.8.
 2. Должна открыться `Lvl_Ruins` (Game Default Map / Editor Startup Map).
-3. Play. После смерти — `R`.
+3. Play. После смерти или зачистки всех зомби — `R`.
 
 ## Ассеты
 

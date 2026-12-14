@@ -115,7 +115,9 @@ void AMageVsZombiesCharacter::Tick(float DeltaSeconds)
 			FString::Printf(TEXT("Zombies: %d/%d"), ZombiesKilled, ZombiesInLevel));
 		if (bMatchOver)
 		{
-			GEngine->AddOnScreenDebugMessage(4, 0.f, FColor::Yellow, TEXT("R - again"));
+			const bool bWon = HealthComponent->IsAlive();
+			GEngine->AddOnScreenDebugMessage(4, 0.f, FColor::Yellow,
+				bWon ? TEXT("Win! R - again") : TEXT("R - again"));
 		}
 	}
 }
@@ -125,6 +127,10 @@ void AMageVsZombiesCharacter::RegisterZombieKill()
 	if (!bMatchOver && HealthComponent && HealthComponent->IsAlive())
 	{
 		++ZombiesKilled;
+		if (ZombiesInLevel > 0 && ZombiesKilled >= ZombiesInLevel)
+		{
+			bMatchOver = true;
+		}
 	}
 }
 
